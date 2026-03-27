@@ -1,0 +1,42 @@
+<div id="entrance-hub">
+    <header>
+        <h1>CRICKET JERSEY <span class="gold">MAKER</span></h1>
+    </header>
+
+<script src="https://unpkg.com/fabric@5.3.0/dist/fabric.min.js"></script>
+    <div class="grid-container">
+        <div class="card" onclick="openEditor('personal')">
+            <div class="card-content"><span>👤</span><h3>PERSONAL</h3></div>
+        </div>
+
+        <div class="card" id="intl-card">
+            <div class="card-content"><span>🌍</span><h3>INTERNATIONAL</h3></div>
+            <div class="sub-menu">
+                <button onclick="event.stopPropagation(); openEditor('t20')">T20</button>
+                <button onclick="event.stopPropagation(); openEditor('odi')">ODI</button>
+                <button onclick="event.stopPropagation(); openEditor('test')">TEST</button>
+            </div>
+        </div>
+
+        <div class="card" onclick="openEditor('domestic')">
+            <div class="card-content"><span>🏠</span><h3>DOMESTIC</h3></div>
+        </div>
+
+        <div class="card ipl-gold" onclick="openEditor('ipl')">
+            <div class="card-content"><span>🏏</span><h3>IPL 2026</h3></div>
+        </div>
+    </div>
+</div>
+
+<div id="editor-screen" style="display:none;">
+    <button class="back-btn" onclick="goBack()">← BACK</button>
+    <div class="canvas-wrapper">
+        <canvas id="jerseyCanvas"></canvas>
+    </div>
+    </div>
+<div class="sub-menu">
+    <button onclick="loadNationJersey('india')">INDIA (ODI)</button>
+    <button onclick="loadNationJersey('australia')">AUSTRALIA (T20)</button>
+    <button onclick="loadNationJersey('pakistan')">PAKISTAN</button>
+    <button onclick="loadNationJersey('test_match')">ICC TEST WHITE</button>
+</div>

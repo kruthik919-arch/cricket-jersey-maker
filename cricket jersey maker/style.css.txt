@@ -1,0 +1,53 @@
+body { background: #0f172a; color: white; font-family: sans-serif; margin: 0; }
+
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 cards per row */
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px); /* The "Glass" effect */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.card:active { transform: scale(0.95); } /* Touch feedback */
+
+/* International Sub-Menu logic */
+.sub-menu { display: none; flex-direction: column; gap: 8px; width: 80%; }
+.card.active .sub-menu { display: flex; }
+.card.active .card-content { display: none; }
+
+.ipl-gold { border: 2px solid #f39c12; } /* Special IPL border */
+
+.canvas-container {
+    position: relative;
+    background-color: #ffd700; /* Example: CSK Yellow */
+}
+
+/* The Fabric.js canvas sits in the middle */
+#jerseyCanvas {
+    z-index: 2;
+}
+
+/* The Texture Overlay sits on the VERY top */
+.texture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows you to still click the buttons under it */
+    background-image: url('assets/jerseys/shadow-texture.png');
+    background-size: contain;
+    mix-blend-mode: multiply; /* THIS IS THE MAGIC LINE */
+    z-index: 10;
+}

@@ -1,0 +1,144 @@
+// 1. Toggle International Sub-Menu
+document.getElementById('intl-card').addEventListener('click', function() {
+    this.classList.toggle('active');
+});
+
+// 2. The "Switch" Function
+function openEditor(type) {
+    // Hide the Menu, Show the Editor
+    document.getElementById('entrance-hub').style.display = 'none';
+    document.getElementById('editor-screen').style.display = 'block';
+
+    // IMPORTANT: Here is where you tell the Fabric.js engine 
+    // to load the specific colors/logos for "ipl" or "t20"
+    console.log("Starting designer for: " + type);
+    initDesigner(type); 
+
+}
+
+function goBack() {
+    document.getElementById('editor-screen').style.display = 'none';
+    document.getElementById('entrance-hub').style.display = 'block';
+}
+// This creates the "Smart" canvas
+const canvas = new fabric.Canvas('jerseyCanvas', {
+    width: 400,
+    height: 500,
+    backgroundColor: '#ffffff', // Starting color
+    preserveObjectStacking: true // Keeps the jersey under the text
+});
+
+fabric.Image.fromURL('assets/jerseys/blank_jersey.png', function(img) {
+    img.scaleToWidth(400); // Fit the screen
+    img.selectable = false; // Lock it so it doesn't move
+    canvas.add(img);
+    canvas.sendToBack(img); // Always keep the shirt at the bottom
+});
+
+const playerName = new fabric.IText('YOUR NAME', {
+    left: 200,
+    top: 150,
+    fontFamily: 'Impact',
+    fontSize: 40,
+    fill: '#ffffff', // White text
+    textAlign: 'center',
+    originX: 'center'
+});
+canvas.add(playerName);
+ 
+function applyTeamColor(hexColor) {
+    const container = document.querySelector('.canvas-container');
+    container.style.backgroundColor = hexColor;
+    // The "multiply" overlay will automatically make this color look like 3D fabric
+}
+
+const iplTeams = {
+    "CSK": { jersey:"csk.png"},
+    "MI":  { jersey:"mi.png"  },
+    "RCB": { jersey:"rcb.png"  },
+    "SRH": { jersey:"srh.png"  },
+    "KKR": {jersey:"kkr.png"    },
+    "DC":  {jersey:"kkr.png"   },
+    "PBKS":{ jersey:"pbks.png"    },
+    "LSG": {jersey:"lsg.png"   },
+    "RR":  { jersey:"rr.png"    },
+    "GT":  { jersey:"gt.png"  "  }
+};
+const internationalTeams = {
+    "india": { 
+        color: "#0038A8", 
+        font: "JerseyFont-Bold", 
+        logo: "india_logo.png",
+        kitType: "ODI" 
+    },
+    "australia": { 
+        color: "#FFD700", 
+        font: "Impact", 
+        logo: "aus_logo.png",
+        kitType: "T20" 
+    },
+    "pakistan": { 
+        color: "#01411C", 
+        font: "Bebas Neue", 
+        logo: "pak_logo.png",
+        kitType: "ODI" 
+    },
+    "england": { 
+        color: "#000040", 
+        font: "Roboto", 
+        logo: "eng_logo.png",
+        kitType: "T20" 
+    },
+    "south_africa": { 
+        color: "#006A4E", 
+        font: "Impact", 
+        logo: "sa_logo.png",
+        kitType: "ODI" 
+    },
+    "test_match": { 
+        color: "#F5F5DC", 
+        font: "Times New Roman", 
+        logo: "icc_test.png",
+        kitType: "TEST" 
+    }
+};
+function loadNationJersey(nationKey) {
+    const nation = internationalTeams[nationKey];
+
+    // 1. Change the background color of the canvas
+    // This color will sit UNDER your 3D transparent jersey photo
+    canvas.setBackgroundColor(nation.color, canvas.renderAll.bind(canvas));
+
+    // 2. Remove any old team logos before adding the new one
+    const existingLogos = canvas.getObjects('image');
+    existingLogos.forEach(obj => {
+        if (obj.isTeamLogo) canvas.remove(obj); 
+    });
+
+    // 3. Load the Nation's Logo from your /assets folder
+    fabric.Image.fromURL(`assets/logos/${nation.logo}`, function(img) {
+        img.scaleToWidth(70); // Adjust size for the chest
+        img.set({
+            left: 150, // Position on the left chest
+            top: 180,
+            selectable: true,
+            isTeamLogo: true // Custom tag so we can find it later
+        });
+        canvas.add(img);
+        canvas.bringToFront(img);
+    });
+
+    // 4. Automatically change the "KRUTHIK" text font to match the nation
+    const playerName = canvas.getObjects().find(obj => obj.type === 'i-text');
+    if (playerName) {
+        playerName.set('fontFamily', nation.font);
+        canvas.renderAll();
+    }
+}
+{
+const link = document.createElement('a');
+link.download = 'my-cricket-jersey.png';
+// Multiplier: 4 makes a 500px screen image into a 2000px HD image
+link.href = canvas.toDataURL({ format: 'png', multiplier: 4 });
+link.click();
+}
